@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYEOL CLINIC | Lucky Draw</title>
+<style>
+:root{--ink:#514735;--muted:#897e6d;--gold:#b99a5b;--gold2:#d5bf8c;--line:#e8dfd0;--cream:#f7f3eb;--white:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fffefa,#f3ecdf);color:var(--ink);font-family:Arial,"Noto Sans Thai",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 50px}.brand{text-align:center;margin:8px 0 24px}.brand small{letter-spacing:3px;color:var(--gold);font-size:11px}.brand h1{font-family:Georgia,serif;font-weight:500;letter-spacing:3px;color:#a4864c;font-size:clamp(32px,6vw,54px);margin:8px 0}.brand p{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.card{background:#fffefa;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 35px #7b684315;margin:16px 0}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:bold}.card h2{font-size:19px;font-weight:500;margin:7px 0 10px}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit}input:focus{outline:2px solid #d5bf8c}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.consent{display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.6;margin:16px 0}.consent input{width:auto;margin-top:3px}
+button{border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(110deg,#b89a5d,#d9c18b);color:#fff;font-weight:bold;letter-spacing:.5px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.wide{width:100%;margin-top:8px}.result{min-height:170px;background:var(--cream);border:1px solid var(--line);border-radius:16px;margin:18px 0;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.result strong{font-family:Georgia,serif;color:#a4864c;font-size:clamp(23px,4vw,34px);font-weight:500}.result span{font-size:12px;color:var(--muted);margin-top:10px}.stats{display:flex;justify-content:center;gap:24px;margin:12px}.stats b{display:block;text-align:center;font-size:25px;color:#a4864c}.stats span{font-size:10px;color:var(--muted);letter-spacing:1px}.notice{font-size:12px;color:var(--muted);min-height:22px;margin-top:10px}.hidden{display:none!important}.admin{margin-top:28px}.admin summary{cursor:pointer;color:#a4864c;font-size:12px}.admin table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}.admin td,.admin th{border-bottom:1px solid var(--line);padding:10px;text-align:left}.admin th{color:var(--muted)}.prize-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.prize{border:1px solid var(--line);border-radius:12px;padding:11px;font-size:12px;display:flex;justify-content:space-between}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.secondary{background:#eee6d8;color:var(--ink)}@media(max-width:600px){.wrap{padding:18px 12px}.card{padding:18px}.row{grid-template-columns:1fr}.prize-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="brand"><small>GYEOL CLINIC PRESENTS</small><h1>LUCKY DRAW</h1><p>A LITTLE GIFT, A LOT OF LOVE</p></header>
+<section class="card" id="customerCard">
+<div class="eyebrow">CUSTOMER REGISTRATION</div><h2>ลงทะเบียนร่วมกิจกรรม</h2><p class="muted">กรอกข้อมูลเพื่อยืนยันสิทธิ์ จากนั้นกดสุ่มรางวัลได้ 1 ครั้ง</p>
+<form id="registerForm">
+<div class="row"><div><label for="customerName">ชื่อ-นามสกุล</label><input id="customerName" maxlength="100" required placeholder="กรอกชื่อ-นามสกุล"></div><div><label for="customerPhone">เบอร์โทรศัพท์</label><input id="customerPhone" inputmode="tel" autocomplete="tel" maxlength="16" required placeholder="08X-XXX-XXXX"></div></div>
+<label class="consent"><input id="consent" type="checkbox" required><span>ยินยอมให้ GYEOL CLINIC เก็บและใช้ชื่อ-เบอร์โทรศัพท์เพื่อยืนยันสิทธิ์ บันทึกผล และติดต่อประสานงานการรับรางวัล โดยข้อมูลจะเข้าถึงได้เฉพาะเจ้าหน้าที่ที่ได้รับอนุญาต</span></label>
+<button class="wide" id="registerBtn">ลงทะเบียนรับสิทธิ์</button></form><div class="notice" id="registerNotice" aria-live="polite"></div>
+</section>
+<section class="card hidden" id="drawCard"><div class="eyebrow">YOUR LUCKY PRIZE</div><h2>พร้อมลุ้นรางวัลแล้ว</h2><div class="result"><strong id="resultName">GOOD LUCK!</strong><span id="resultMeta">กดปุ่มด้านล่างเพื่อสุ่มรางวัล</span></div><button class="wide" id="drawBtn">✦ กดเพื่อสุ่มรางวัล ✦</button><div class="notice" id="drawNotice" aria-live="polite"></div></section>
+<section class="card"><div class="eyebrow">PRIZE STATUS</div><div class="stats"><div><b id="remaining">—</b><span>PRIZES LEFT</span></div><div><b id="total">50</b><span>TOTAL PRIZES</span></div></div><div class="prize-list" id="prizeList"></div></section>
+<details class="card admin"><summary>สำหรับเจ้าหน้าที่ · ADMIN</summary><div id="adminLogin"><p class="muted">เข้าสู่ระบบด้วยอีเมลแอดมินที่ได้รับอนุญาต</p><label>อีเมลแอดมิน</label><input id="adminEmail" type="email" placeholder="admin@example.com"><button id="sendOtp" class="wide">ส่งลิงก์เข้าสู่ระบบ</button><div id="adminNotice" class="notice"></div></div>
+<div id="adminPanel" class="hidden"><div class="admin-actions"><button id="refreshAdmin" class="secondary">รีเฟรชข้อมูล</button><button id="exportCsv" class="secondary">Export CSV</button><button id="logout" class="secondary">ออกจากระบบ</button></div><h2>รายชื่อผู้ร่วมกิจกรรมและผลรางวัล</h2><div style="overflow:auto"><table><thead><tr><th>เวลา</th><th>ชื่อ</th><th>เบอร์โทร</th><th>รางวัล</th></tr></thead><tbody id="adminRows"></tbody></table></div></div>
+</details><footer class="muted" style="text-align:center;margin-top:22px;font-size:10px;letter-spacing:1px">WHITE · BEIGE · CHAMPAGNE GOLD</footer>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://pyqatqowfyksebfqddfy.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_xtFDhnkezQvQX0TwHQ-tMA_p8sEx8Zw';
+const configured=!SUPABASE_URL.startsWith('YOUR_')&&!SUPABASE_ANON_KEY.startsWith('YOUR_');
+const sb=configured?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id);
+let participantId=null,drawn=false;
+const say=(id,msg)=>$(id).textContent=msg;
+async function loadPrizes(){
+ if(!sb){say('remaining','50');$('prizeList').innerHTML='<div class="muted">รอเชื่อมต่อฐานข้อมูลก่อนเปิดใช้งาน</div>';return}
+ const {data,error}=await sb.rpc('public_prize_status');
+ if(error){say('registerNotice','โหลดสถานะรางวัลไม่สำเร็จ');return}
+ say('remaining',data.remaining);say('total',data.total);
+ $('prizeList').innerHTML=data.prizes.map(p=>`<div class="prize"><span>${escapeHtml(p.name)}</span><b>${p.remaining} / ${p.total}</b></div>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('registerForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!sb){say('registerNotice','เว็บไซต์ยังไม่ได้เชื่อมต่อฐานข้อมูล กรุณาติดต่อเจ้าหน้าที่');return}
+ const name=$('customerName').value.trim(),phone=$('customerPhone').value.replace(/[^\d+]/g,'');
+ if(phone.replace(/\D/g,'').length<9){say('registerNotice','กรุณาตรวจสอบเบอร์โทรศัพท์');return}
+ $('registerBtn').disabled=true;say('registerNotice','กำลังลงทะเบียน...');
+ const {data,error}=await sb.rpc('register_lucky_draw_customer',{p_name:name,p_phone:phone,p_consent:true});
+ $('registerBtn').disabled=false;
+ if(error){say('registerNotice',error.message.includes('duplicate')?'เบอร์โทรศัพท์นี้ลงทะเบียนแล้ว':'ลงทะเบียนไม่สำเร็จ กรุณาติดต่อเจ้าหน้าที่');return}
+ participantId=data.participant_id;$('customerCard').classList.add('hidden');$('drawCard').classList.remove('hidden');say('resultMeta','ยินดีต้อนรับคุณ '+name+' · คุณมีสิทธิ์สุ่ม 1 ครั้ง');await loadPrizes();
+});
+$('drawBtn').addEventListener('click',async()=>{
+ if(!participantId||drawn||!sb)return;$('drawBtn').disabled=true;say('drawNotice','กำลังสุ่มรางวัล...');
+ const {data,error}=await sb.rpc('draw_lucky_prize',{p_participant_id:participantId});
+ if(error){$('drawBtn').disabled=false;say('drawNotice',error.message.includes('No prizes')?'ขออภัย รางวัลหมดแล้ว':'สุ่มไม่สำเร็จ กรุณาติดต่อเจ้าหน้าที่');return}
+ drawn=true;$('resultName').textContent=data.prize_name;$('resultMeta').textContent='ยินดีด้วย! บันทึกสิทธิ์ของคุณเรียบร้อยแล้ว';say('drawNotice','กรุณาแสดงหน้าจอนี้ต่อเจ้าหน้าที่เพื่อรับรางวัล');await loadPrizes();
+});
+$('sendOtp').addEventListener('click',async()=>{if(!sb){say('adminNotice','ยังไม่ได้ตั้งค่า Supabase');return}const email=$('adminEmail').value.trim();const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});say('adminNotice',error?error.message:'ส่งลิงก์เข้าสู่ระบบแล้ว กรุณาตรวจสอบอีเมล')});
+async function loadAdmin(){
+ const {data,error}=await sb.rpc('admin_lucky_draw_entries');
+ if(error){say('adminNotice','บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ');return}
+ $('adminRows').innerHTML=data.map(r=>`<tr><td>${escapeHtml(new Date(r.created_at).toLocaleString('th-TH'))}</td><td>${escapeHtml(r.customer_name)}</td><td>${escapeHtml(r.phone)}</td><td>${escapeHtml(r.prize_name||'—')}</td></tr>`).join('');
+ $('adminLogin').classList.add('hidden');$('adminPanel').classList.remove('hidden');
+}
+if(sb){sb.auth.onAuthStateChange(async(_event,session)=>{if(session)await loadAdmin()});const {data:{session}}=await sb.auth.getSession();if(session)await loadAdmin();await loadPrizes()}
+$('refreshAdmin').addEventListener('click',loadAdmin);$('logout').addEventListener('click',async()=>{await sb.auth.signOut();$('adminPanel').classList.add('hidden');$('adminLogin').classList.remove('hidden')});
+$('exportCsv').addEventListener('click',async()=>{const {data,error}=await sb.rpc('admin_lucky_draw_entries');if(error)return;const rows=[['เวลา','ชื่อ','เบอร์โทร','รางวัล'],...data.map(r=>[r.created_at,r.customer_name,r.phone,r.prize_name||''])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='gyeol-lucky-draw.csv';a.click();URL.revokeObjectURL(a.href)});
+</script></body></html>
